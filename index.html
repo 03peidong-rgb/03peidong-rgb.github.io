@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>许沛栋 — Peidong Xu</title>
+<style>
+  :root {
+    --coral: #ff6b6b;
+    --rose: #e8998d;
+    --lavender: #c9a7d4;
+    --gold: #d4a574;
+    --card-bg: rgba(255, 255, 255, 0.12);
+    --card-border: rgba(255, 255, 255, 0.25);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.78);
+    --shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(-45deg, var(--coral), var(--rose), var(--lavender), #f0c6b3);
+    background-size: 400% 400%;
+    animation: gradientShift 14s ease infinite;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+  }
+
+  /* Floating geometric shapes */
+  .bg-shapes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    animation: float 18s ease-in-out infinite;
+  }
+  .bg-shapes .shape:nth-child(1) {
+    width: 300px; height: 300px;
+    top: -80px; left: -60px;
+    animation-delay: 0s;
+  }
+  .bg-shapes .shape:nth-child(2) {
+    width: 200px; height: 200px;
+    bottom: -40px; right: -40px;
+    animation-delay: -6s;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  .bg-shapes .shape:nth-child(3) {
+    width: 160px; height: 160px;
+    top: 60%; left: 70%;
+    animation-delay: -12s;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    25% { transform: translate(20px, -30px) rotate(3deg) scale(1.05); }
+    50% { transform: translate(-10px, 15px) rotate(-2deg) scale(0.95); }
+    75% { transform: translate(-25px, -10px) rotate(1deg) scale(1.02); }
+  }
+
+  /* Language toggle */
+  .lang-toggle {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    z-index: 10;
+    display: flex;
+    gap: 2px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 3px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+  }
+  .lang-toggle button.active {
+    background: rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Main card */
+  .card {
+    position: relative;
+    z-index: 2;
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 52px 44px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.1));
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+  }
+  .avatar svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.7;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Name */
+  .name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* Role / tagline */
+  .role {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Divider */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 22px;
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  /* Bio */
+  .bio {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 320px;
+    margin: 0 auto 32px;
+  }
+
+  /* Social links */
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    color: var(--text-primary);
+    position: relative;
+  }
+  .social-link:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .social-link svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .social-link .tooltip {
+    position: absolute;
+    bottom: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    padding: 4px 10px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    white-space: nowrap;
+  }
+  .social-link:hover .tooltip {
+    opacity: 1;
+  }
+
+  /* Footer note */
+  .footer-note {
+    margin-top: 34px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* Mobile */
+  @media (max-width: 500px) {
+    .card {
+      padding: 36px 24px;
+      border-radius: 22px;
+      width: 92%;
+    }
+    .name { font-size: 24px; }
+    .bio { font-size: 13.5px; max-width: 260px; }
+    .social-link { width: 40px; height: 40px; }
+    .lang-toggle { top: 14px; right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background shapes -->
+<div class="bg-shapes">
+  <span class="shape"></span>
+  <span class="shape"></span>
+  <span class="shape"></span>
+</div>
+
+<!-- Language toggle -->
+<div class="lang-toggle">
+  <button id="btnZh" class="active" onclick="switchLang('zh')">中</button>
+  <button id="btnEn" onclick="switchLang('en')">EN</button>
+</div>
+
+<!-- Main card -->
+<main class="card">
+  <div class="avatar">
+    <img src="XPD.png" alt="头像">
+  </div>
+
+  <h1 class="name" data-zh="许沛栋" data-en="Peidong Xu">许沛栋</h1>
+  <p class="role" data-zh="生物医学研究者" data-en="Biomedical Researcher">生物医学研究者</p>
+
+  <div class="divider"></div>
+
+  <p class="bio" data-zh="对生命运作的方式感到好奇。" data-en="Curious about how life works.">对生命运作的方式感到好奇。</p>
+
+  <div class="social-links">
+    <!-- GitHub -->
+    <a class="social-link" href="https://github.com/03peidong-rgb" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      <span class="tooltip">GitHub</span>
+    </a>
+
+    <!-- Email -->
+    <a class="social-link" href="mailto:03peidong@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
+      <span class="tooltip" data-zh="邮件" data-en="Email">邮件</span>
+    </a>
+
+    <!-- WeChat — click to see ID -->
+    <a class="social-link" href="#" id="wechatLink" aria-label="WeChat" onclick="event.preventDefault(); alert('WeChat ID: xpdznb');">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c0-1.1.9-2 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5l-4 3v-3H5a2 2 0 0 1-2-2V7Z"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+      <span class="tooltip" data-zh="微信: xpdznb" data-en="WeChat: xpdznb">微信: xpdznb</span>
+    </a>
+
+    <!-- Add more social links here following the same pattern -->
+  </div>
+
+  <p class="footer-note" data-zh="© 2026 许沛栋" data-en="© 2026 Peidong Xu">© 2026 许沛栋</p>
+</main>
+
+<script>
+  function switchLang(lang) {
+    document.documentElement.lang = lang;
+    document.getElementById('btnZh').classList.toggle('active', lang === 'zh');
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+    document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+  }
+</script>
+
+</body>
+</html>
